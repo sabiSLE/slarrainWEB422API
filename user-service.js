@@ -13,7 +13,7 @@ let userSchema = new Schema({
     password: String,
     favourites: [String]
 });
-
+ 
 let User;
 
 module.exports.connect = function () {
