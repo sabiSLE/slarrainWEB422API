@@ -1,4 +1,3 @@
-throw new Error("USER-SERVICE TEST");
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
