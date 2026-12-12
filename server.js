@@ -16,6 +16,20 @@ let jwtOptions = {};
 jwtOptions.jwtFromRequest = ExtractJwt.fromAuthHeaderWithScheme("jwt");
 jwtOptions.secretOrKey = process.env.JWT_SECRET;
 
+let strategy = new JwtStrategy(jwtOptions, (jwt_payload, next) => {
+
+    if (jwt_payload) {
+        next(null, {
+            _id: jwt_payload._id,
+            userName: jwt_payload.userName
+        });
+    } else {
+        next(null, false);
+    }
+
+});
+
+passport.use(strategy);
 
 const HTTP_PORT = process.env.PORT || 8080;
 
